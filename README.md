@@ -59,7 +59,7 @@ git clone git@github.com:Ghost-king-gk/SDMS.git
 cd SDMS
 
 uv sync --frozen
-uv run python -m schedule_management.ui.app
+uv run python -m schedule_management
 ```
 
 首次启动是空库，数据库文件位于：
@@ -73,6 +73,10 @@ uv run python -m schedule_management.ui.app
 ```powershell
 uv run python -c "from schedule_management.ui.app import main; main(seed_demo_data=True)"
 ```
+
+### Windows 直接下载
+
+[直接下载 Windows x64 可执行文件](https://github.com/Ghost-king-gk/SDMS/releases/latest/download/SDMS-windows-x64.exe)，无需单独安装 Python 或 uv。首次启动会在 `%LOCALAPPDATA%\sdms\schedules.db` 创建本地数据库。该程序暂未进行代码签名，Windows 可能显示发布者未知提示；其他版本见 [GitHub Releases](https://github.com/Ghost-king-gk/SDMS/releases)。
 
 ## 📸 界面预览
 
@@ -95,6 +99,8 @@ uv run python -c "from schedule_management.ui.app import main; main(seed_demo_da
 | [截图说明](docs/screenshots/README.md) | 截图环境、操作步骤与结果 |
 | [设计文档目录](docs/design/README.md) | 各成员 Word 设计文档说明 |
 | [演示文档目录](docs/presentation/README.md) | 组级 PowerPoint 说明 |
+| [答辩演示文稿（PPTX）](docs/presentation/SDMS-defense-22slides-presenter-notes-v5.pptx) | 可下载编辑，含逐页演讲备注 |
+| [答辩演示文稿（PDF）](docs/presentation/SDMS-defense-22slides-presenter-notes-v5.pdf) | 可在 GitHub 页面直接预览 |
 
 ## 🛠️ 技术栈
 
