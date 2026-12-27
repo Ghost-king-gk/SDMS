@@ -1,0 +1,41 @@
+name: Build and publish Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: uv sync --locked --group release
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Build standalone executable
+        run: uv run pyinstaller --noconfirm --clean --onefile --windowed --name SDMS-windows-x64 --collect-all PySide6 --paths src --specpath output/release-build --distpath output/release-dist --workpath output/release-work src/schedule_management/__main__.py
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            "output/release-dist/SDMS-windows-x64.exe" `
+            "docs/presentation/SDMS-defense-22slides-presenter-notes-v5.pdf" `
+            --title "SDMS $env:GITHUB_REF_NAME" `
+            --generate-notes
