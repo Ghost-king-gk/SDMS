@@ -37,3 +37,15 @@ Thumbs.db
 docs/_build/
 docs/generated/
 output/
+
+# Reports
+docs/design/202583910033-report
+
+# Local work and generated review material
+tmp/
+/docs/presentation/project-assessment-2026-10-25.md
+~$*
+
+# Keep only the selected presentation in the repository
+docs/presentation/*.pptx
+!docs/presentation/SDMS-defense-22slides-presenter-notes-v5.pptx
